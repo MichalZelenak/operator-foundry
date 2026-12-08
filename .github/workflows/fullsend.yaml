@@ -1,5 +1,10 @@
 # This file is managed by fullsend. Do not edit it directly.
 # Upstream: https://github.com/fullsend-ai/fullsend/blob/main/internal/scaffold/fullsend-repo/.github/workflows/fullsend.yaml
+#
+# LOCAL DEVIATION (CLOUDDST-33087): pull_request narrowed to `closed` so
+# Route/Harness dispatch do not run on PR open/push. Review stays on-demand
+# via /fs-review (issue_comment) + agents.review.trigger in .fullsend/config.yaml.
+# Re-apply after any fullsend re-scaffold.
 ---
 # fullsend shim workflow (per-repo installation mode)
 # Routes events to agent workflows via reusable-dispatch.yml.
@@ -43,7 +48,8 @@ on:
   issue_comment:
     types: [created]
   pull_request:
-    types: [opened, synchronize, ready_for_review, closed, labeled, unlabeled]
+    # CLOUDDST-33087: omit opened/synchronize/ready_for_review/labeled (auto-review noise).
+    types: [closed]
   pull_request_review:
     types: [submitted]
   workflow_run:

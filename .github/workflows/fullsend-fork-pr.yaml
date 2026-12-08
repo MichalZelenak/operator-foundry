@@ -22,7 +22,9 @@ name: fullsend-fork-pr
 
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review, closed]
+    # CLOUDDST-33087: omit opened/synchronize/ready_for_review so fork PRs
+    # do not wake fullsend.yaml via workflow_run on open/push. Keep closed for retro.
+    types: [closed]
 
 permissions: {}
 
